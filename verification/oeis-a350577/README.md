@@ -4,7 +4,7 @@ OEIS A350577 asks whether infinitely many primes have at least as many ones as z
 
 The entry point proves the prime-counting estimate `A350577.prime_estimate : OMA.R_oeis_a350577_R1.H1` and the exact catalog statement `OMA.solution : type_of% @OMA.S_oeis_a350577.main`. Both declarations have no hypotheses. Their axiom audits list only `propext`, `Classical.choice`, and `Quot.sound`. [Proof entry point](A350577/H1.lean#L14) · [Single-file proof](proofs/oeis-a350577.lean) · [Kernel audit](verification/lean-kernel.log)
 
-The formal proof uses the verified Dirichlet GRH theorem that a nonprincipal Dirichlet $L$-function has no zero in the half-plane $\operatorname{Re}(s)>1/2$. The one-page written proof gives a second argument using equation (3.2) of Thorner and Zaman. [GRH declaration](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L8) · [Written proof (PDF)](proof.pdf) · [Thorner and Zaman, p. 7](https://arxiv.org/pdf/2108.10878v2#page=7)
+The formal proof uses the verified Dirichlet GRH theorem that a nonprincipal Dirichlet $L$-function has no zero at any point with real part greater than 1/2. The one-page written proof gives a second argument using equation (3.2) of Thorner and Zaman. [GRH declaration](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh-compact/src/Main.lean#L8) · [Written proof (PDF)](proof.pdf) · [Thorner and Zaman, p. 7](https://arxiv.org/pdf/2108.10878v2#page=7)
 
 ## Mathematical argument
 
