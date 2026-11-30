@@ -1,0 +1,46 @@
+{
+  "lean": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "axioms": {
+    "LFunction_ne_zero_of_half_lt_re": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "A350577.prime_estimate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OMA.solution": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "grh_entrypoint_sha256": "d760206c26b86d657b8012d5aa742a829217c19861933338db27d8ff23761b2e",
+  "single_file_sha256": "ee7f454e3c0b0c95d68e91b6a4655c84fa8d1a587cd740df9b0d1e711ee8b3a4",
+  "upstream_blobs": {
+    "OMAStatements.S_oeis_a350577": "5512f027e9095e7aaa85da5dbcc62dcbc7179dd6",
+    "OMAReductions.R_oeis_a350577_R1": "c5daaba79302410be4430c4f986992290f4f559d"
+  },
+  "sources_sha256": {
+    "A350577.CharacterBounds": "3e479294d4971350b32f525e17cc2c7de0700c193e69da39cc61c5fdd114db69",
+    "A350577.CharacterLogDerivative": "b38292f27b9dd27c6e27166a638ac3ffcceb461fe311847ae6ffbee5a8258c2f",
+    "A350577.CharacterPerron": "35bb40c0a679f5534c20682444102e293404f9ad9e61b2ac06c8f81b06e7002e",
+    "A350577.CharacterSum": "fbc9421d967b3cfcb276ce228330b2048a11dfe7e5a8f352993457ea497408ce",
+    "A350577.ContourShift": "fe25203cda841d589f14df101e7c7d71e80d1585bcb003546f948d0473087286",
+    "A350577.ErrorBudget": "388343aa92e4c4284f5d07907bda8fecfb09af19c5e611095e528233b5afdc5b",
+    "A350577.H1": "bd329e57fce6366b6c7672c287b65a60dd470569add457e5d03092a624a0b2cd",
+    "A350577.H1FromNonvanishing": "ab5a5644a20ec72aa4e02db84b25786ca5fbbf70f0da0cd09aedceb5eed5043f",
+    "A350577.LogDerivative": "2c6ab0f81fc1216969654fe7dc0605f10ff834be42c1fd08a7a8efc8aa6341e5",
+    "A350577.PrimePowerSupport": "42e37d416a38f166d7ff6988d151c1476ff89ba43a36ccfc6aea19257d927c29",
+    "A350577.ProgressionWeight": "5d213423f7cf35d57cf08063007ce8f3b7440021c90b113cc247b78158571d4e",
+    "A350577.SmoothedFourier": "79cc171d874b9f58a1ecb0aa2233bdc3e7e7343d73980e9ac0f4e5b95dc08043",
+    "A350577.SmoothedPrincipal": "886c3fc76229f7fb90b48550e5b82111b20a6599a49230f1040dae70b1db1b84",
+    "A350577.TwistBound": "8da6601dd19b943df8f5c4c7259d399437f26f67ab2546ff893f3ca8ee135d91",
+    "A350577.WeightedPerron": "08010a5b4a5b847697c4dca165ddc58bb2bcfbde5526ed38962a2f9bb3d284ea",
+    "OMAReductions.R_oeis_a350577_R1": "b4e0681c3ca9b1727294b2921d72ef863670ceb3ec7d1709cb80ca64498940f6",
+    "OMAStatements.S_oeis_a350577": "6d260d6d41a429153a48b95dd5ea563583c6cba278267e2202e2f4768181f6de"
+  }
+}

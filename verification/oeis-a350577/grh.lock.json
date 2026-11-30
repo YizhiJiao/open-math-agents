@@ -1,0 +1,10 @@
+{
+  "source": "https://github.com/lsernau/grh-lean",
+  "commit": "72fead102f663d5c7a407964a13dc0cf9d977207",
+  "source_directory": "grh-compact/src",
+  "git_tree": "b834f80c6399db99d54ce171ba541c4a95a4f90f",
+  "cache_checkout": "https://github.com/leanprover-community/riemann-hypothesis/tree/5ba920829cb7286b51f4d233b493f5b1287bf51b",
+  "cache_receipt": "https://rh-cache.taucetiproject.org/grh-lean/grh-compact/inputs/7da0596fd9865e4089432b38eb965923ea65a65d8cefd253cf24f3fb4511a026.json",
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "Main.olean_sha256": "d760206c26b86d657b8012d5aa742a829217c19861933338db27d8ff23761b2e"
+}
