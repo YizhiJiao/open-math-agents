@@ -514,6 +514,32 @@ case "$VERDICT" in
       fi
       fi
       if [ "$GMRC" = 3 ]; then exit 1; fi
+      # A group push that GitHub answered with 503/429 or a transport error can still have landed, and the fallback then
+      # finds the file on main and stops for a rule ("already on main", or "not shorter" for a replacement): 4,566 merged
+      # pull requests were told "merged first" and left uncredited (25 Nov - 1 Dec). Recognise this pull request's OWN
+      # landed commit by git, never by GitHub's merged flag (it lags, and it is also set on another pull request with the
+      # same head): a commit on main's first-parent chain (never inside a merged head's own history) titled "... (#PR)" with exactly two parents, the second this pinned head, changing
+      # exactly this file. Any doubt (fetch failed, not found) keeps the rule outcome.
+      if [ "$MERGED" = 0 ] && [ "$GMRC" = 2 ]; then
+        LANDED=""
+        if timeout 120 git -C base fetch -q --depth 1000 origin main 2>/dev/null; then
+          while IFS=$'\t' read -r LC LP LS; do
+            [[ $LS == *" (#$PR)" ]] || continue
+            read -r LP1 LP2 LP3 <<< "$LP"
+            if [[ -n ${LP2:-} && -z ${LP3:-} && $LP2 == "$HEAD_SHA" &&
+                  "$(git -C base diff --name-only "$LP1" "$LC" 2>/dev/null || true)" == "$FPATH" ]]; then
+              LANDED=$LC
+            fi
+            break
+          done < <(git -C base log --first-parent -1000 --format='%H%x09%P%x09%s' FETCH_HEAD 2>/dev/null || true)
+        fi
+        if [[ -n $LANDED ]]; then
+          MERGED=1; MERGE_SHA="$LANDED"; touch merged-earlier.flag
+          echo "merged by git (earlier grouped push): $LANDED"
+        else
+          echo "no landed commit of #$PR found on main (rule outcome kept)"
+        fi
+      fi
       if [ "$MERGED" = 1 ]; then
         tick merged
         # A merge made with GITHUB_TOKEN triggers no other workflow, so credit it here.
