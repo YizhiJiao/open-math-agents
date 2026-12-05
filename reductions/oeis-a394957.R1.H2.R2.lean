@@ -462,14 +462,56 @@ private theorem collision_exists (n : ℕ)
   · obtain ⟨hca,hbd⟩ := ordered c d a b hq.2 (by omega) hp.2 h hne.symm he.symm
     exact ⟨c,a,b,d,hca,hp.2,hbd,by omega,he.symm⟩
 
-/-- Doubled interior entry, with outer indices differing by at least four. -/
-def H1 : Prop := ∀ n i k j : ℕ, 400 < n → i < k → k < j → j ≤ n/2 → i+4 ≤ j →
-  n.choose i + n.choose j = 2*n.choose k →
+/-- Huber's span-four middle-pair square family, also treated in PR #112884.
+Applying Pascal's recurrence twice converts this case to the span-two identity
+in row n + 2. -/
+private theorem midpointFour (n i : ℕ) (hn : 400 < n) (half : i+4 ≤ n/2)
+    (eqn : n.choose i + n.choose (i+4) = 2*n.choose (i+2)) :
+    ∃ d : ℕ, 4 ≤ d ∧ n+4 = d^2 := by
+  have lifted : (n+2).choose (i+2) + (n+2).choose (i+4) = 2*(n+2).choose (i+3) := by
+    change n.succ.succ.choose i.succ.succ + n.succ.succ.choose i.succ.succ.succ.succ =
+      2*n.succ.succ.choose i.succ.succ.succ
+    simp only [Nat.choose_succ_succ]
+    norm_num only [Nat.succ_eq_add_one, Nat.add_assoc] at eqn ⊢
+    omega
+  have square := symm2 (n+2) (i+2) (by omega) lifted
+  refine ⟨_, ?_, square.symm⟩
+  by_contra! h
+  have small : n+2 - 2*(i+2) - 2 ≤ 3 := by omega
+  have := Nat.pow_le_pow_left small 2
+  omega
+
+/-- The bound from PR #112884: the largest entry in a collision is less than
+twice the preceding one. The adjacent binomial ratio then bounds its index. -/
+private theorem farBound (n i k l j : ℕ) (hik : i < k) (hkl : k ≤ l) (hlj : l < j)
+    (hj : j ≤ n/2) (eqn : n.choose i + n.choose j = n.choose k + n.choose l) :
+    n+1 < 3*j := by
+  cases j with
+  | zero => omega
+  | succ t =>
+    have ht : t ≤ n/2 := by omega
+    have hk : n.choose k ≤ n.choose t :=
+      (binomStrict (n := n)).monotoneOn (show k ≤ n/2 by omega) ht (by omega)
+    have hl : n.choose l ≤ n.choose t :=
+      (binomStrict (n := n)).monotoneOn (show l ≤ n/2 by omega) ht (by omega)
+    have hi : 0 < n.choose i := Nat.choose_pos (by omega)
+    have lt : n.choose (t+1) < 2*n.choose t := by omega
+    have prod := Nat.mul_lt_mul_of_pos_right lt (Nat.succ_pos t)
+    rw [Nat.choose_succ_right_eq] at prod
+    have strict : n.choose t * (n-t) < n.choose t * (2*(t+1)) := by
+      simpa [mul_assoc, mul_left_comm, mul_comm] using prod
+    have := Nat.lt_of_mul_lt_mul_left strict
+    omega
+
+/-- The five remaining span-four shapes on a row above 400. -/
+def H1 : Prop := ∀ n i k l : ℕ, 400 < n → i < k → k ≤ l → l < i+4 → i+4 ≤ n/2 →
+  ¬ (k = i+2 ∧ l = i+2) → n.choose i + n.choose (i+4) = n.choose k + n.choose l →
   ∃ d : ℕ, 4 ≤ d ∧ (n+4 = d^2 ∨ n+3 = d^2 ∨ n+2 = d^2)
 
-/-- Two distinct interior entries, with outer indices differing by at least four. -/
-def H2 : Prop := ∀ n i k l j : ℕ, 400 < n → i < k → k < l → l < j → j ≤ n/2 → i+4 ≤ j →
-  ¬ (j=i+5 ∧ k=i+3 ∧ l=i+4) → n.choose i + n.choose j = n.choose k + n.choose l →
+/-- Long spans subject to the upper-index bound, excluding the row-52 shape. -/
+def H2 : Prop := ∀ n i k l j : ℕ, 400 < n → i < k → k ≤ l → l < j → j ≤ n/2 →
+  i+5 ≤ j → n+1 < 3*j → ¬ (j=i+5 ∧ k=i+3 ∧ l=i+4) →
+  n.choose i + n.choose j = n.choose k + n.choose l →
   ∃ d : ℕ, 4 ≤ d ∧ (n+4 = d^2 ∨ n+3 = d^2 ∨ n+2 = d^2)
 
 theorem main : H1 → H2 → OMA.R_oeis_a394957_R1.H2 := by
@@ -490,11 +532,15 @@ theorem main : H1 → H2 → OMA.R_oeis_a394957_R1.H2 := by
       have := Nat.pow_le_pow_left hlow 2
       omega
     · omega
-  · rcases hkl.eq_or_lt with hk | hk
-    · subst l
-      exact h1 n i k j hn hik hlj hj (by omega) (by simpa [two_mul] using e)
-    · apply h2 n i k l j hn hik hk hlj hj (by omega) _ e
-      rintro ⟨rfl,rfl,rfl⟩
+  · by_cases span : j = i+4
+    · subst j
+      by_cases mid : k = i+2 ∧ l = i+2
+      · obtain ⟨rfl, rfl⟩ := mid
+        obtain ⟨d, hd, square⟩ := midpointFour n i hn hj (by simpa [two_mul] using e)
+        exact ⟨d, hd, Or.inl square⟩
+      · exact h1 n i k l hn hik hkl hlj hj mid e
+    · apply h2 n i k l j hn hik hkl hlj hj (by omega) (farBound n i k l j hik hkl hlj hj e) _ e
+      rintro ⟨rfl, rfl, rfl⟩
       have h52 := ((type311_iff n i (by omega)).mp e).1
       omega
 
